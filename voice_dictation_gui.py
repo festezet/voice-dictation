@@ -85,50 +85,51 @@ class VoiceDictationGUI:
 
     def create_widgets(self):
         """Cree l'interface graphique"""
-        # Frame principal
         main_frame = tk.Frame(self.root, bg='#1a1a2e', padx=20, pady=20)
         main_frame.pack(fill=tk.BOTH, expand=True)
 
-        # Titre
-        title_label = ttk.Label(main_frame, text="Voice Dictation", style='Title.TLabel')
-        title_label.pack(pady=(0, 5))
+        self._create_header(main_frame)
+        self._create_options_frame(main_frame)
+        self._create_recording_controls(main_frame)
+        self._create_text_area(main_frame)
+        self._create_action_buttons(main_frame)
 
-        subtitle_label = ttk.Label(main_frame, text="Whisper GPU - Transcription temps reel", style='Info.TLabel')
-        subtitle_label.pack(pady=(0, 15))
+        self.root.bind('<space>', lambda e: self.toggle_recording())
+        self.root.bind('<Escape>', lambda e: self.root.quit())
 
-        # Status Whisper
-        self.status_frame = tk.Frame(main_frame, bg='#1a1a2e')
+    def _create_header(self, parent):
+        """Titre, sous-titre et statut Whisper."""
+        ttk.Label(parent, text="Voice Dictation", style='Title.TLabel').pack(pady=(0, 5))
+        ttk.Label(parent, text="Whisper GPU - Transcription temps reel", style='Info.TLabel').pack(pady=(0, 15))
+
+        self.status_frame = tk.Frame(parent, bg='#1a1a2e')
         self.status_frame.pack(fill=tk.X, pady=(0, 15))
-
         self.whisper_status = ttk.Label(self.status_frame, text="Whisper: Verification...", style='Status.TLabel')
         self.whisper_status.pack(side=tk.LEFT)
 
-        # Frame options
-        options_frame = tk.LabelFrame(main_frame, text="Options", bg='#1a1a2e', fg='#a0a0a0',
+    def _create_options_frame(self, parent):
+        """Selection micro et option modele large."""
+        options_frame = tk.LabelFrame(parent, text="Options", bg='#1a1a2e', fg='#a0a0a0',
                                       font=('Helvetica', 9))
         options_frame.pack(fill=tk.X, pady=(0, 15))
 
-        # Selection peripherique audio
         device_frame = tk.Frame(options_frame, bg='#1a1a2e')
         device_frame.pack(fill=tk.X, padx=10, pady=5)
-
         tk.Label(device_frame, text="Micro:", bg='#1a1a2e', fg='#a0a0a0').pack(side=tk.LEFT)
-
         self.device_combo = ttk.Combobox(device_frame, width=40, state='readonly')
         self.device_combo.pack(side=tk.LEFT, padx=(10, 0))
         self.populate_audio_devices()
 
-        # Option modele large
         model_frame = tk.Frame(options_frame, bg='#1a1a2e')
         model_frame.pack(fill=tk.X, padx=10, pady=5)
-
         self.large_check = tk.Checkbutton(model_frame, text="Utiliser modele large (plus precis, plus lent)",
                                           variable=self.use_large_model, bg='#1a1a2e', fg='#a0a0a0',
                                           selectcolor='#2a2a4e', activebackground='#1a1a2e')
         self.large_check.pack(side=tk.LEFT)
 
-        # Bouton enregistrement
-        self.record_button = tk.Button(main_frame, text="Appuyer pour parler",
+    def _create_recording_controls(self, parent):
+        """Bouton d'enregistrement et indicateur d'etat."""
+        self.record_button = tk.Button(parent, text="Appuyer pour parler",
                                        command=self.toggle_recording,
                                        font=('Helvetica', 14, 'bold'),
                                        bg='#16c79a', fg='white',
@@ -136,16 +137,14 @@ class VoiceDictationGUI:
                                        width=25, height=2,
                                        cursor='hand2')
         self.record_button.pack(pady=15)
-
-        # Indicateur d'etat
-        self.state_label = ttk.Label(main_frame, text="Pret", style='Status.TLabel')
+        self.state_label = ttk.Label(parent, text="Pret", style='Status.TLabel')
         self.state_label.pack(pady=(0, 10))
 
-        # Zone de texte pour transcriptions
-        text_frame = tk.LabelFrame(main_frame, text="Transcriptions", bg='#1a1a2e', fg='#a0a0a0',
+    def _create_text_area(self, parent):
+        """Zone de texte pour transcriptions."""
+        text_frame = tk.LabelFrame(parent, text="Transcriptions", bg='#1a1a2e', fg='#a0a0a0',
                                    font=('Helvetica', 9))
         text_frame.pack(fill=tk.BOTH, expand=True, pady=(0, 10))
-
         self.text_area = scrolledtext.ScrolledText(text_frame, wrap=tk.WORD,
                                                     font=('Consolas', 11),
                                                     bg='#0f0f1a', fg='#e0e0e0',
@@ -153,28 +152,20 @@ class VoiceDictationGUI:
                                                     height=8)
         self.text_area.pack(fill=tk.BOTH, expand=True, padx=5, pady=5)
 
-        # Boutons d'action
-        button_frame = tk.Frame(main_frame, bg='#1a1a2e')
+    def _create_action_buttons(self, parent):
+        """Boutons copier, effacer, historique."""
+        button_frame = tk.Frame(parent, bg='#1a1a2e')
         button_frame.pack(fill=tk.X)
 
-        copy_btn = tk.Button(button_frame, text="Copier", command=self.copy_to_clipboard,
-                            bg='#667eea', fg='white', font=('Helvetica', 10),
-                            cursor='hand2', width=12)
-        copy_btn.pack(side=tk.LEFT, padx=(0, 10))
-
-        clear_btn = tk.Button(button_frame, text="Effacer", command=self.clear_text,
-                             bg='#f59e0b', fg='white', font=('Helvetica', 10),
-                             cursor='hand2', width=12)
-        clear_btn.pack(side=tk.LEFT, padx=(0, 10))
-
-        history_btn = tk.Button(button_frame, text="Historique", command=self.show_history,
-                               bg='#764ba2', fg='white', font=('Helvetica', 10),
-                               cursor='hand2', width=12)
-        history_btn.pack(side=tk.LEFT)
-
-        # Raccourcis clavier
-        self.root.bind('<space>', lambda e: self.toggle_recording())
-        self.root.bind('<Escape>', lambda e: self.root.quit())
+        for text, cmd, color in [
+            ("Copier", self.copy_to_clipboard, '#667eea'),
+            ("Effacer", self.clear_text, '#f59e0b'),
+            ("Historique", self.show_history, '#764ba2'),
+        ]:
+            btn = tk.Button(button_frame, text=text, command=cmd,
+                           bg=color, fg='white', font=('Helvetica', 10),
+                           cursor='hand2', width=12)
+            btn.pack(side=tk.LEFT, padx=(0, 10))
 
     def populate_audio_devices(self):
         """Remplit la liste des peripheriques audio"""
