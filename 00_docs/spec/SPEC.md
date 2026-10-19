@@ -91,14 +91,14 @@ voice-dictation/
 ├── voice_dictation.py              # Mode 2: CLI avec hotkeys (390 lignes)
 ├── voice_dictation_gui.py          # Mode 3: Interface Tkinter (443 lignes)
 ├── main.py                         # (vide, legacy)
-├── scripts/
+├── 20_scripts/
 │   ├── start_claude_voice_input.sh         # Lanceur mode 1 (gnome-terminal)
 │   ├── start_voice_dictation.sh            # Lanceur mode 2
 │   ├── start_voice_dictation_debug.sh      # Version debug
 │   ├── manage_voice_input_autostart.sh     # Gestion autostart/systemd
 │   └── launch_gui_detached.py              # Lanceur GUI détaché
-├── data/                           # (vide, réservé pour config future)
-├── docs/
+├── 30_data/                           # (vide, réservé pour config future)
+├── 00_docs/
 │   └── spec/
 │       └── SPEC.md                 # Ce fichier
 ├── tests/                          # (vide)
@@ -281,18 +281,18 @@ pip install pyaudio requests pynput sounddevice numpy
 
 **Mode 1 (Claude Voice Input)** :
 ```bash
-/data/projects/voice-dictation/scripts/start_claude_voice_input.sh
+/data/projects/PRJ-023-voice-dictation/20_scripts/start_claude_voice_input.sh
 ```
 Ouvre un terminal graphique avec logs visibles.
 
 **Mode 2 (CLI Hotkeys)** :
 ```bash
-python3 /data/projects/voice-dictation/voice_dictation.py
+python3 /data/projects/PRJ-023-voice-dictation/voice_dictation.py
 ```
 
 **Mode 3 (GUI)** :
 ```bash
-python3 /data/projects/voice-dictation/voice_dictation_gui.py
+python3 /data/projects/PRJ-023-voice-dictation/voice_dictation_gui.py
 ```
 
 ### 6.5 Autostart Claude Voice Input

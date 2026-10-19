@@ -16,12 +16,12 @@ voice-dictation/
 ├── claude_voice_input.py           # Input vocal Claude Code (12K)
 ├── voice_dictation_gui.py          # Interface GUI Tkinter (17K)
 ├── voice_dictation.py              # CLI avec hotkeys (15K)
-├── scripts/
+├── 20_scripts/
 │   ├── start_claude_voice_input.sh       # Lanceur Claude input (autostart)
 │   ├── start_voice_dictation.sh          # Lanceur voice dictation
 │   └── manage_voice_input_autostart.sh   # Gestion autostart/systemd
-├── data/                           # Logs transcriptions
-├── docs/
+├── 30_data/                           # Logs transcriptions
+├── 00_docs/
 └── tests/
 ```
 
@@ -37,13 +37,13 @@ voice-dictation/
 
 **Lancement manuel** :
 ```bash
-/data/projects/voice-dictation/scripts/start_claude_voice_input.sh
+/data/projects/PRJ-023-voice-dictation/20_scripts/start_claude_voice_input.sh
 ```
 
 ### Mode 2 : GUI Tkinter
 
 ```bash
-python3 /data/projects/voice-dictation/voice_dictation_gui.py
+python3 /data/projects/PRJ-023-voice-dictation/voice_dictation_gui.py
 ```
 
 **Fonctionnalités GUI** :
@@ -55,7 +55,7 @@ python3 /data/projects/voice-dictation/voice_dictation_gui.py
 ### Mode 3 : CLI avec Hotkeys
 
 ```bash
-python3 /data/projects/voice-dictation/voice_dictation.py
+python3 /data/projects/PRJ-023-voice-dictation/voice_dictation.py
 ```
 
 **Raccourcis** :
@@ -74,13 +74,13 @@ Le texte transcrit est automatiquement :
 
 ```bash
 # Vérifier l'état
-/data/projects/voice-dictation/scripts/manage_voice_input_autostart.sh status
+/data/projects/PRJ-023-voice-dictation/20_scripts/manage_voice_input_autostart.sh status
 
 # Activer démarrage automatique
-/data/projects/voice-dictation/scripts/manage_voice_input_autostart.sh enable
+/data/projects/PRJ-023-voice-dictation/20_scripts/manage_voice_input_autostart.sh enable
 
 # Désactiver démarrage automatique
-/data/projects/voice-dictation/scripts/manage_voice_input_autostart.sh disable
+/data/projects/PRJ-023-voice-dictation/20_scripts/manage_voice_input_autostart.sh disable
 ```
 
 ### Fichiers Autostart
@@ -88,7 +88,7 @@ Le texte transcrit est automatiquement :
 **Desktop Entry** : `~/.config/autostart/claude-voice-input.desktop`
 - Lance `start_claude_voice_input.sh` au login
 - Status : **Activé par défaut**
-- Chemin actuel : `/data/projects/voice-dictation/scripts/start_claude_voice_input.sh`
+- Chemin actuel : `/data/projects/PRJ-023-voice-dictation/20_scripts/start_claude_voice_input.sh`
 
 **Alternative Systemd** : `~/.config/systemd/user/claude-voice-input.service`
 - Service utilisateur systemd (optionnel)
@@ -158,10 +158,10 @@ sudo apt install xdotool xclip portaudio19-dev
 
 ```bash
 # Vérifier status
-/data/projects/voice-dictation/scripts/manage_voice_input_autostart.sh status
+/data/projects/PRJ-023-voice-dictation/20_scripts/manage_voice_input_autostart.sh status
 
 # Réactiver
-/data/projects/voice-dictation/scripts/manage_voice_input_autostart.sh enable
+/data/projects/PRJ-023-voice-dictation/20_scripts/manage_voice_input_autostart.sh enable
 ```
 
 ### Whisper API injoignable

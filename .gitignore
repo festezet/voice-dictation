@@ -40,8 +40,8 @@ env/
 Thumbs.db
 
 # Project specific
-data/*.db
-data/*.sqlite
+30_data/*.db
+30_data/*.sqlite
 *.log
 .env
 secrets.json

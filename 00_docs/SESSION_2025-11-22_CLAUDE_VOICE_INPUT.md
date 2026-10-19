@@ -176,7 +176,7 @@ SHOW_NOTIFICATIONS = True  # Notifications desktop
 **Route** : `POST /api/launch/claude_voice`
 
 ### Documentation
-- `docs/SESSION_2025-11-22_CLAUDE_VOICE_INPUT.md` (ce document)
+- `00_docs/SESSION_2025-11-22_CLAUDE_VOICE_INPUT.md` (ce document)
 
 ---
 

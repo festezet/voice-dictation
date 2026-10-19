@@ -17,7 +17,7 @@
 claude_voice_input.py       → Voice input for Claude Code terminal (autostart)
 voice_dictation_gui.py      → Tkinter GUI with visual logs
 voice_dictation.py          → CLI with global hotkeys (F9/F10)
-scripts/                    → Launcher scripts and autostart management
+20_scripts/                    → Launcher scripts and autostart management
 ```
 
 ## Usage Modes
