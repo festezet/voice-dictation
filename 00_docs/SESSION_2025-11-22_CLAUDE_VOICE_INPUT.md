@@ -147,7 +147,7 @@ SHOW_NOTIFICATIONS = True  # Notifications desktop
 ## 📂 Fichiers Créés
 
 ### Script Principal
-**Fichier** : `/data/projects/dev/python_scripts/claude_voice_input.py`
+**Fichier** : `/data/projects/PRJ-009-dev/python_scripts/claude_voice_input.py`
 
 **Fonctions principales** :
 - `ClaudeVoiceInput.__init__()` : Initialisation, vérification Whisper
@@ -197,7 +197,7 @@ SHOW_NOTIFICATIONS = True  # Notifications desktop
 /data/projects/infrastructure/scripts/start_claude_voice_input.sh
 
 # Ou
-python3 /data/projects/dev/python_scripts/claude_voice_input.py
+python3 /data/projects/PRJ-009-dev/python_scripts/claude_voice_input.py
 ```
 
 ### Méthode 3 : Raccourci Bureau (à créer)
@@ -289,7 +289,7 @@ curl http://localhost:9001/health
 
 ### Test 2 : Lancement Application
 ```bash
-python3 /data/projects/dev/python_scripts/claude_voice_input.py
+python3 /data/projects/PRJ-009-dev/python_scripts/claude_voice_input.py
 ```
 **Attendu** :
 - Message de démarrage
